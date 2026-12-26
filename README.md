@@ -1,179 +1,179 @@
-# 🕰️ AmbientTime Live Wallpaper — Unified Android & Android TV Port
+# 🕰️ AmbientTime Live Wallpaper — Edição Unificada para Android & Android TV
 
 <p align="center">
   <img src="AmbientTime_unified/res/drawable-xhdpi-v4/tv_banner.png" alt="AmbientTime Banner" width="600"/>
 </p>
 
 <p align="center">
-  <b>Lightweight unified Live Wallpaper based on AmbientTime Wallpaper by Sony Ericsson, modernized for Android 14+ and Android TV / TV Box with 10 languages.</b>
+  <b>Live Wallpaper leve e unificado baseado no AmbientTime Wallpaper da Sony Ericsson, modernizado para Android 14+ e Android TV / TV Box com 10 idiomas.</b>
 </p>
 
 <p align="center">
-  <a href="README.md"><b>🇺🇸 English Version</b></a> |
-  <a href="README_PT-BR.md"><b>🇧🇷 Versão em Português</b></a>
+  <a href="README_EN.md"><b>🇺🇸 English Version</b></a> |
+  <a href="README.md"><b>🇧🇷 Versão em Português</b></a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-14%2B%20Compatible-brightgreen?style=for-the-badge&logo=android" alt="Android 14+"/>
   <img src="https://img.shields.io/badge/TargetSDK-33%20(UpsideDownCake)-blue?style=for-the-badge" alt="TargetSDK 33"/>
-  <img src="https://img.shields.io/badge/Platform-Mobile%20%26%20Android%20TV-purple?style=for-the-badge" alt="Platform"/>
-  <img src="https://img.shields.io/badge/Engineering-100%25%20Smali%20Dalvik-orange?style=for-the-badge" alt="Bytecode"/>
-  <img src="https://img.shields.io/badge/Status-Fully%20Functional-success?style=for-the-badge" alt="Status"/>
+  <img src="https://img.shields.io/badge/Plataforma-Mobile%20%26%20Android%20TV-purple?style=for-the-badge" alt="Plataforma"/>
+  <img src="https://img.shields.io/badge/Engenharia-100%25%20Smali%20Dalvik-orange?style=for-the-badge" alt="Bytecode"/>
+  <img src="https://img.shields.io/badge/Status-Totalmente%20Funcional-success?style=for-the-badge" alt="Status"/>
 </p>
 
 ---
 
-## 📜 1. Historical Background & Origin
+## 📜 1. Contexto Histórico e Origem
 
-**AmbientTime** was originally designed and released by **Sony Ericsson** in 2011, shipped exclusively with the iconic Xperia smartphone family (*Xperia Arc, Xperia Play, Xperia Neo, Xperia Ray*), running **Android 2.1 Eclair and 2.3 Gingerbread**.
+O **AmbientTime** foi originalmente desenvolvido e lançado pela **Sony Ericsson** em 2011, acompanhando os icônicos aparelhos da linha Xperia (*Xperia Arc, Xperia Play, Xperia Neo, Xperia Ray*), rodando sob o **Android 2.1 Eclair e 2.3 Gingerbread**.
 
-The wallpaper stood out for its signature visual design:
-- An **elegant analog clock**, complemented by stylized date and hour indicators.
-- **Floating orbs and energy beams** gliding smoothly across a pitch-black background, reacting organically to physical device movement (accelerometer/gyroscope) and interactive touch gestures on the screen.
-- **Dynamic time-of-day coloring:** Throughout the day, the color palette morphs seamlessly across blue, cyan, purple, amber, and gold shades based on the system hour.
+O aplicativo se destacava pelo seu visual marcante e atemporal:
+- Um **relógio analógico elegante**, acompanhado de marcadores de data e hora estilizados.
+- **Orbs flutuantes** (esferas de luz e feixes de energia) que se deslocam suavemente pelo plano de fundo negro, reagindo à aceleração do dispositivo (giroscópio/acelerômetro) e aos toques físicos do usuário na tela.
+- **Variação dinâmica de cores:** ao longo do dia, a paleta de cores das luzes se transforma conforme o horário (tons de azul, ciano, roxo, âmbar e dourado).
 
-### ⚠️ Obsolescence & Modern Android Incompatibilities
-Because it was engineered over 15 years ago for legacy Android environments:
-1. **No Standalone Launcher:** The application lacked an application launcher activity. It was tied directly to proprietary Sony Ericsson Xperia settings. On modern non-Sony phones, it was completely hidden.
-2. **Boot Surface Allocation Crash:** On modern Android (Android 10 to 14+), the WindowManager delays native surface buffers during initial boot. The original Sony engine treated this delay as a fatal error and terminated its rendering thread immediately upon device startup.
-3. **Lockscreen Blanking:** The legacy 2011 codebase queried keyguard state and **forced opacity to zero (`alpha = 0.0`)** whenever the phone was locked, effectively making the wallpaper invisible on modern lockscreens.
-4. **Intrusive Desktop Clock:** The original clock was fixed, clashing with modern desktop widgets, icon packs, and system clocks.
-5. **No Android TV Support:** On Android TV devices, the app was hidden from the Leanback launcher, lacked rectangular TV banners, and buttons lacked D-Pad focus indicators for physical remote controls.
+### ⚠️ O Abandono e os Problemas em Versões Modernas do Android
+Por ter sido desenvolvido há mais de 15 anos para o ecossistema Android arcaico:
+1. **Sem Inicializador (Launcher):** O app não possuía ícone de inicialização. Era acoplado diretamente à interface proprietária da Sony. Em celulares modernos, ele ficava oculto e inacessível.
+2. **Crash e Incompatibilidade no Boot:** No Android moderno (Android 10 até o 14+), o sistema atrasa a alocação de superfícies gráficas na inicialização. O app da Sony falhava imediatamente e encerrava o processo no primeiro milissegundo de boot.
+3. **Bloqueio na Tela de Bloqueio:** O código antigo verificava o estado de bloqueio e **forçava opacidade zero (`alpha = 0.0`)** na tela de bloqueio, tornando o papel de parede invisível.
+4. **Relógio Invasivo na Tela Inicial:** O relógio analógico original era fixo e sobrepunha os ícones, pastas e widgets da tela inicial moderna.
+5. **Incompatibilidade Total com TV Box:** Em dispositivos Android TV, o app não aparecia no menu principal e os botões não tinham foco visual nem suporte ao controle remoto físico (D-Pad).
 
 ---
 
-## ✨ 2. What Was Done (Reverse Engineering & Smali Patches)
+## ✨ 2. O Que Foi Feito (Engenharia Reversa & Smali Patches)
 
-Through Dalvik bytecode disassembly (`Smali`), static code analysis, and bytecode injection, the project was completely revived in two distinct target editions: **Mobile** and **Android TV**.
+Através de descompilação de bytecode Dalvik (`Smali`), análise estática reversa e injeção de novas classes e recursos, o projeto foi totalmente modernizado em duas vertentes dedicadas: **Mobile** e **Android TV**.
 
-### 📱 A. Mobile Improvements (Android 14+)
+### 📱 A. Melhorias para Celulares (Android 14+)
 
-#### 1. Modern Dedicated Launcher UI (`MainActivity`)
-- Built an in-app launcher from scratch, eliminating the need to dig into obscure system wallpaper menus.
-- OLED pitch-black interface (`Theme.DeviceDefault.NoActionBar`) with crisp iconography and high-contrast controls:
-  - **`✨ Definir Live Wallpaper`**: Fires the native `CHANGE_LIVE_WALLPAPER` intent targeting `com.sonyericsson.androidapp.wallpaper.ambienttime.view.AmbientTime`, with automated fallback to `LIVE_WALLPAPER_CHOOSER`.
-  - **`⚙️ Configurações do Relógio`**: Opens the live preference panel.
+#### 1. Criação do Launcher Oficial com Interface Moderna (`MainActivity`)
+- Desenvolvido do zero um inicializador próprio para o aplicativo, dispensando a necessidade de vasculhar menus ocultos do sistema.
+- Interface escura OLED de alto contraste (`Theme.DeviceDefault.NoActionBar`) com o ícone restaurado e botões estilizados:
+  - **`✨ Definir Live Wallpaper`**: Dispara a intent nativa `CHANGE_LIVE_WALLPAPER` vinculada diretamente ao componente `com.sonyericsson.androidapp.wallpaper.ambienttime.view.AmbientTime`. Se o seletor padrão não responder, aciona em fallback o `LIVE_WALLPAPER_CHOOSER`.
+  - **`⚙️ Configurações do Relógio`**: Abre a tela de preferências em tempo real.
 
-#### 2. Definite Boot Latency Fix (Zero Static Wallpaper Lag)
-- **Root Cause:** In `AmbientRender.smali`, the rendering loop tested `surfaceHolder.getSurface().isValid()`. During modern boot, the GPU/WindowManager takes approximately 150-300ms to allocate the native surface. The 2011 code treated this as an unrecoverable failure (`mThreadState = 5`), deallocated video memory, and marked the thread as dead (`mThreadState = 65536 / DEAD`). The OS then fell back to displaying the device's static wallpaper for several seconds.
-- **Solution:** Injected an **active tolerance retry loop** (`retry_init_surface`) with up to 60 iterations backed by `safeSleep(50L)` (3 seconds tolerance). The thread waits gracefully and renders the **first OpenGL frame instantly** the moment the WindowManager provides the surface buffer.
+#### 2. Correção Definitiva da Latência no Boot (Sem Tela Estática)
+- **Causa Raiz Identificada:** No arquivo `AmbientRender.smali`, o loop de renderização verificava `surfaceHolder.getSurface().isValid()`. No boot moderno, a GPU/WindowManager leva cerca de 150 a 300ms para fornecer a superfície nativa. O código original interpretava esse intervalo como erro fatal (`mThreadState = 5`), liberava a memória de vídeo e marcava a thread como morta (`mThreadState = 65536 / DEAD`). O Android então exibia a imagem estática de fábrica do aparelho por vários segundos até que um toque forçasse a recriação da thread.
+- **Solução Aplicada:** Implementado um **loop ativo de tolerância** (`retry_init_surface`) com até 60 tentativas intercaladas por `safeSleep(50L)` (até 3 segundos de tolerância). Se a superfície demorar para carregar, a thread aguarda sem morrer e desenha o **primeiro quadro OpenGL imediatamente** assim que a janela é liberada pelo sistema.
 
-#### 3. Complete Lockscreen Visibility Restoration
-- **Root Cause:** In `AmbientTimeEngine.smali`, `onResume()` evaluated `KeyguardManager.inKeyguardRestrictedInputMode()`. When locked, it set `mIsKeyLockScreen = true` and forced `APP_ATTRIB_FADE_ALPHA = 0.0f` (100% transparent).
-- **Solution:** Permanently locked `mIsKeyLockScreen` to `false`, locked `APP_ATTRIB_FADE_ALPHA` to `1.0f` (100% visible), and cleaned unlock listener routines so the live animation runs seamlessly on both lockscreen and homescreen.
+#### 3. Eliminação da Supressão na Tela de Bloqueio
+- **Causa Raiz Identificada:** Em `AmbientTimeEngine.smali`, o método `onResume()` consultava `KeyguardManager.inKeyguardRestrictedInputMode()`. Quando bloqueado, setava `mIsKeyLockScreen = true` e forçava `APP_ATTRIB_FADE_ALPHA = 0.0f` (100% transparente), aguardando uma rotina arcaica de desbloqueio para fazer fade-in.
+- **Solução Aplicada:** A variável `mIsKeyLockScreen` foi fixada em `false`, `APP_ATTRIB_FADE_ALPHA` foi travado em `1.0f` (visibilidade total) e as rotinas de verificação foram limpas, garantindo que o papel de parede anime continuamente tanto na tela inicial quanto na de bloqueio.
 
-#### 4. Smart Clock Display Modes (Mobile)
-Added an in-app preferences screen (`SettingsActivity` & `SettingsUtil`) offering customized clock visibility:
-- **`[X] Exibir relógio apenas na tela de bloqueio`** *(Default)*:
-  - On the Lockscreen: The classic analog clock is beautifully rendered.
-  - Upon unlocking (fingerprint, face unlock, or PIN): The clock **disappears in real time**, leaving the homescreen clean and showcasing solely the glowing particles without overlapping desktop icons or widgets!
+#### 4. Sistema Inteligente de Exibição do Relógio (Celular)
+Adicionada uma tela de configurações (`SettingsActivity` e `SettingsUtil`) que permite selecionar onde o relógio analógico clássico deve aparecer:
+- **`[X] Exibir relógio apenas na tela de bloqueio`** *(Ativada por padrão)*:
+  - Na tela de bloqueio: o relógio analógico clássico é desenhado com perfeição.
+  - Ao desbloquear o aparelho (digital, reconhecimento facial ou PIN): o relógio **desaparece instantaneamente em tempo real**, deixando a tela inicial limpa e destacando apenas as luzes e partículas flutuantes sem cobrir seus ícones!
 - **`[ ] Exibir relógio em ambas as telas`**:
-  - Displays the clock on both homescreen and lockscreen.
-- **Hide clock (No clock)**:
-  - Disabling both toggles renders only the light particles and physics without any clock digits.
-- **Engine Integration:** Every frame in the OpenGL loop queries `SettingsUtil.shouldShowClock(context)`, which checks `KeyguardManager.isKeyguardLocked()` in real time.
-- **Mutual Exclusion:** Selecting one preference automatically unticks the opposite choice.
+  - Exibe o relógio tanto na tela inicial quanto na tela de bloqueio.
+- **Ocultar relógio (Sem relógio)**:
+  - Desmarcando ambas as opções, o relógio não aparece em nenhuma tela (apenas o show de luzes e física dos orbs).
+- **Mecanismo:** A cada quadro gerado no loop OpenGL, `AmbientRender` consulta `SettingsUtil.shouldShowClock(context)`, que verifica em tempo real o estado de `KeyguardManager.isKeyguardLocked()`.
+- **Exclusão Mútua:** Ao marcar uma opção na interface, a outra é automaticamente desmarcada.
 
 ---
 
-### 📺 B. Dedicated Android TV / TV Box Edition
+### 📺 B. Edição Dedicada para Android TV / TV Box
 
-Created a separate, specialized codebase branch for televisions and TV Boxes (`AmbientTime_tv_unpacked`), tailored for living room viewing:
+Criada uma ramificação de código dedicada especificamente para televisores e TV Boxes (`AmbientTime_tv_unpacked`), resolvendo as deficiências de navegabilidade de controle remoto:
 
-1. **Official Leanback 16:9 Card Banner (`tv_banner.png`):**
-   - High-resolution 320x180 px rectangular banner following official Google Android TV guidelines.
-   - Declared `<category android:name="android.intent.category.LEANBACK_LAUNCHER" />` in the manifest. The app **shows up natively on the main Android TV home row**, requiring no Sideload Launchers!
-2. **100% Remote Control (D-Pad) Navigation:**
-   - Implemented a custom `StateListDrawable` selector for UI buttons.
-   - When navigating with directional remote arrows, the active button **glows with an electric 4dp cyan neon border and vibrant blue fill**, providing instant visual clarity from across the room.
-   - Button 1 automatically requests focus (`requestFocus()`) upon app launch.
-   - Center button (`OK` / `DPAD_CENTER`) and `BACK` remote keys fully mapped.
-3. **Neutral & Elegant Rest States:**
-   - Both buttons feature a translucent dark gray resting background, eliminating visual confusion when moving focus.
-4. **TV-Optimized Preferences (No Lockscreen):**
-   - Because TV Boxes have no lockscreens, the settings screen features a simple, direct toggle:
+1. **Card Banner Leanback 16:9 Oficial (`tv_banner.png`):**
+   - Criado um banner retangular em alta resolução (320x180 px) seguindo as diretrizes oficiais do Google Leanback.
+   - Declarada a categoria `<category android:name="android.intent.category.LEANBACK_LAUNCHER" />` no Manifesto. O app **aparece nativamente na fileira principal da Android TV**, sem depender de Sideload Launchers!
+2. **Navegação 100% por Controle Remoto (D-Pad):**
+   - Implementado um seletor dinâmico de estados (`StateListDrawable`) para os botões.
+   - Ao navegar com as setas do controle remoto, o botão em foco **acende com uma moldura ciano neon de 4dp e fundo azul brilhante**, proporcionando contraste nítido mesmo a metros de distância.
+   - O primeiro botão ganha foco automático (`requestFocus()`) logo ao abrir o aplicativo.
+   - Botão central (`OK` / `DPAD_CENTER`) e botão de retorno (`BACK`) mapeados com resposta instantânea.
+3. **Design Neutro e Elegante:**
+   - Botões com fundo em cinza escuro translúcido quando em repouso e realce vibrante quando focados, evitando qualquer confusão visual.
+4. **Configurações Próprias para TV (Sem Tela de Bloqueio):**
+   - Como Android TV e TV Boxes não possuem tela de bloqueio, o menu foi simplificado para uma chave direta e intuitiva:
      - `Live Wallpaper`
-     - `[X] Exibir relógio` (*Show or hide the clock on the Live Wallpaper*).
-5. **Clean Metadata:**
-   - Internal `versionName` kept strictly clean as `1.2.12`.
+     - `[X] Exibir relógio` (*Exiba ou oculte o relógio no Live Wallpaper*).
+5. **Metadados Limpos:**
+   - O `versionName` interno foi mantido rigorosamente limpo como `1.2.12`.
 
 ---
 
-## 🚫 3. What Was NOT Done (Current Limitations & Roadmap)
+## 🚫 3. O Que Não Foi Feito (Limitações Atuais e Roadmap)
 
-To preserve the historical authenticity of Sony's original rendering core, certain changes were intentionally postponed:
+Para manter a fidelidade e integridade do motor original da Sony Ericsson, certas modificações foram deliberadamente postergadas para futuras iterações:
 
-| Feature | Current Status | Rationale / Future Implementation |
+| Recurso | Status Atual | Motivo / Próximos Passos |
 | :--- | :---: | :--- |
-| **Customizable Orb Color Palettes** | ❌ Not implemented | Uses original Sony color matrices indexed by hour of the day. A future update could add manual color locking (force blue, amber, emerald, etc.). |
-| **Custom Background Image** | ❌ Not implemented | The OpenGL engine draws additive light particles directly over pitch-black (`0x000000`). Custom backgrounds require injecting a textured background quad behind the shaders. |
-| **Native TV Screensaver (`DreamService`)** | ⚠️ Partial | Runs as a Live Wallpaper or active app. Appearing under Android TV's native *Settings > Screensaver* list requires registering a `DreamService` intent filter. |
-| **High Refresh Rate (90Hz / 120Hz)** | ❌ Locked to 50ms | The render loop uses a hardcoded `50ms` (~20-30 FPS) frame delay, originally chosen in 2011 to conserve battery on single-core Qualcomm chips. |
-| **Minor Languages Localizations** | ⚠️ Partial | New settings strings are localized in English and Portuguese (BR/PT). Legacy secondary languages (Russian, Japanese, Arabic) fall back to English. |
+| **Paleta de Cores Customizável** | ❌ Não implementado | O app continua utilizando as matrizes de cor originais da Sony indexadas pelo horário do dia. Futuramente pode ser adicionado um seletor manual de cores (fixar azul, âmbar, verde, etc.). |
+| **Imagem de Fundo Personalizada** | ❌ Não implementado | O motor OpenGL renderiza as luzes sobre um fundo preto absoluto (`0x000000`) com blending aditivo. Permitir fotos de fundo exigiria injetar um quad com textura estática atrás dos shaders. |
+| **Serviço de Proteção de Tela (`DreamService`) na TV** | ⚠️ Parcial | Atualmente roda como Live Wallpaper ou app aberto. Para aparecer na lista de protetores de tela nativos do Android TV (*Configurações > Proteção de Tela*), é necessário estender um `DreamService` no manifesto. |
+| **Taxa de Quadros Desbloqueada (90Hz / 120Hz)** | ❌ Mantido em 50ms | A thread de renderização utiliza um intervalo estático de `50ms` (~20-30 FPS), projetado em 2011 para economizar bateria em processadores mononúcleo. Pode ser adaptado para sincronização `Choreographer` a 60/120Hz. |
+| **Tradução em Idiomas Menos Comuns** | ⚠️ Parcial | As novas opções adicionadas foram traduzidas em Português (Brasil/Portugal) e Inglês. Idiomas secundários legados (como japonês, russo ou árabe) mantêm o fallback em inglês. |
 
 ---
 
-## 🔓 4. System Restrictions Troubleshooting (Xiaomi HyperOS / MIUI & ASUS ZenUI)
+## 🔓 4. Guia de Travas de Sistema (Xiaomi HyperOS / MIUI e ASUS ZenUI)
 
-On devices with heavy custom skins (**Xiaomi HyperOS/MIUI** and **ASUS ZenUI**), aggressive background managers block third-party live wallpapers from the lockscreen and boot by default.
+Em aparelhos de marcas que aplicam forte modificação no Android (especialmente **Xiaomi** com MIUI/HyperOS e **ASUS** com ZenUI), existem travas de fábrica que bloqueiam papéis de parede animados de terceiros na tela de bloqueio ou no boot.
 
-Follow these 4 steps to ensure 100% stable performance:
+Para garantir que o AmbientTime funcione com 100% de estabilidade nesses dispositivos, siga estes passos:
 
-### 1. Disable Wallpaper Carousel (Glance)
-- Go to **Settings > Lock Screen > Wallpaper Carousel** (or *Glance*).
-- **Disable it completely.**  
-  *(The Carousel hijacks the lockscreen to display rotating photos and advertisements, overriding any live wallpaper).*
+### 1. Desativar o Carrossel de Planos de Fundo (Glance)
+- Vá em **Configurações > Tela de Bloqueio > Carrossel de Planos de Fundo**.
+- **Desative totalmente essa função.**  
+  *(O Carrossel sequestra a tela de bloqueio para exibir fotos e anúncios da fabricante, impedindo a sobreposição de Live Wallpapers).*
 
-### 2. Enable Autostart in Background
-- Open the native Xiaomi **Security** app (green shield icon).
-- Tap **Manage apps** (or **Permissions**) > **Autostart in background**.
-- Locate **AmbientTime** and **toggle it ON**.  
-  *(Authorizes the wallpaper service to initialize on the exact millisecond the phone turns on).*
+### 2. Ativar o "Início Automático em Segundo Plano"
+- Abra o aplicativo **Segurança** (escudo verde nativo da Xiaomi).
+- Toque em **Gerenciar apps** (ou **Permissões**) > **Início automático em segundo plano**.
+- Localize o **AmbientTime** e **ative a chave**.  
+  *(Isso autoriza o app a inicializar no milissegundo em que o celular liga, sem sofrer atraso de inicialização).*
 
-### 3. Grant Lock Screen Display Permission
-- Long-press the **AmbientTime** app icon > tap **App Info** `(i)`.
-- Open **Other permissions** and set **Show on lock screen** to **Allowed**.
+### 3. Liberar Permissão de Tela de Bloqueio
+- Segure o dedo no ícone do **AmbientTime** > toque em **Informações do app** `(i)`.
+- Entre em **Outras permissões** e marque como Permitido: **Exibir na tela de bloqueio**.
 
-### 4. Remove Battery Restrictions
-- In the same *App Info* screen, tap **Battery saver** and select **No restrictions**.
+### 4. Remover Restrições de Bateria
+- Na mesma tela de *Informações do app*, toque em **Economia de bateria** e escolha **Nenhuma restrição**.
 
 ---
 
-- **New Clean Package Name:** `com.ambienttime.livewallpaper` (completely detached from legacy Sony Ericsson paths; the app only notes it is based on AmbientTime Wallpaper by Sony Ericsson).
-- **Unified Mobile + Android TV (Release 1.0.0 / 25-12-2026):** One single 325 KB APK automatically detects TV vs Mobile at runtime (`UiModeManager` / `android.software.leanback`).
-- **10 Languages Built-In:** English, Português (Brasil), Português (Portugal), Español, Français, Deutsch, Italiano, 日本語, 简体中文, and Русский — including all launcher buttons, subtitles, toast messages, and settings!
+- **Novo Pacote Limpo:** `com.ambienttime.livewallpaper` (totalmente desvinculado de caminhos antigos da Sony Ericsson; apenas menciona que foi baseado no AmbientTime Wallpaper da Sony Ericsson).
+- **Unificado Celular + Android TV (Release 1.0.0 / 25-12-2026):** Um único APK de 325 KB detecta automaticamente se está em uma TV ou celular (`UiModeManager` / `android.software.leanback`).
+- **10 Idiomas Integrados:** Inglês, Português (Brasil), Português (Portugal), Espanhol, Francês, Alemão, Italiano, Japonês, Chinês Simplificado e Russo — traduzindo botões, subtítulo, avisos e configurações!
 
-## 📦 Available Release APKs (`_Versões/`)
+## 📦 Arquivos de Versões Disponíveis (`_Versões/`)
 
-| File | Target Platform | Size | Description |
+| Arquivo | Plataforma | Tamanho | Descrição |
 | :--- | :---: | :---: | :--- |
-| ⭐ **`AmbientTime (25-12-2026).apk`** | **Mobile + Android TV** | **325 KB** | **Unified edition** (`com.ambienttime.livewallpaper`), auto TV/Mobile UI, Leanback banner, D-Pad focus, **10 languages**. |
-| 🛡️ **`AmbientTime v1.2.11 - Estável (03-09-2026_18h20).apk`** | Mobile | 261 KB | Restored classic release for smartphones. |
-| 📱 **`AmbientTime v1.2.12 - Modificação Relógio (03-09-2026_18h20).apk`** | Mobile | 265 KB | Advanced mobile release (*Lockscreen-Only* or *Both Screens* clock modes). |
-| 📺 **`AmbientTime v1.2.12 - Modificação Relógio Android TV (03-09-2026_18h30).apk`** | Android TV / TV Box | 317 KB | **Dedicated TV Box Release** with 16:9 Leanback Card, neutral buttons, and D-Pad focus. |
+| ⭐ **`AmbientTime v1.0.0.apk`** | **Celular + Android TV** | **325 KB** | **Edição unificada** (`com.ambienttime.livewallpaper`), detecção automática TV/Celular, banner Leanback, foco D-Pad e **10 idiomas**. |
+| 🛡️ **`AmbientTime v1.2.11 - Estável (03-09-2026_18h20).apk`** | Celular | 261 KB | Versão clássica restaurada, direta e funcional para smartphones. |
+| 📱 **`AmbientTime v1.2.12 - Modificação Relógio (03-09-2026_18h20).apk`** | Celular | 265 KB | Versão avançada com seletor de relógio (*Apenas na Tela de Bloqueio* ou *Em Ambas*). |
+| 📺 **`AmbientTime v1.2.12 - Modificação Relógio Android TV (03-09-2026_18h30).apk`** | Android TV / TV Box | 317 KB | **Edição Exclusiva TV Box** com Card Leanback 16:9, botões neutros e controle remoto D-Pad. |
 
 ---
 
-## 🛠️ 6. Build & Sign Instructions
+## 🛠️ 6. Como Compilar e Assinar
 
-### Prerequisites
-- **Java JDK 17+** on PATH (`java -version`).
-- **Python 3.10+** on PATH (`python --version`).
-- Tools located in `C:\Projetos\Projetos APKS\Prime TV\tools\`:
+### Pré-requisitos
+- **Java JDK 17+** no PATH (`java -version`).
+- **Python 3.10+** no PATH (`python --version`).
+- Ferramentas localizadas em `C:\Projetos\Projetos APKS\Prime TV\tools\`:
   - `apktool.jar` (v2.10+)
   - `uber-apk-signer.jar` (v1.3+)
 
-### Build Mobile Edition
+### Compilar Versão Celular (Mobile)
 ```powershell
 python "C:\Projetos\Projetos APKS\AmbientTime\build_ambienttime_mobile.py"
 ```
 
-### Build Android TV Edition
+### Compilar Versão Android TV
 ```powershell
 python "C:\Projetos\Projetos APKS\AmbientTime\build_ambienttime_tv.py"
 ```
 
-### Deploy via ADB to Android TV Box
+### Instalar via ADB na TV Box
 ```powershell
 adb connect 192.168.1.227:5555
 adb -s 192.168.1.227:5555 install -r "_Versões\AmbientTime v1.2.12 - Modificação Relógio Android TV (03-09-2026_18h30).apk"
@@ -181,25 +181,25 @@ adb -s 192.168.1.227:5555 install -r "_Versões\AmbientTime v1.2.12 - Modificaç
 
 ---
 
-## ⚖️ 7. Legal Notice & Credits
+## ⚖️ 7. Créditos e Informações Legais
 
-- **Original Concept:** Based on AmbientTime Wallpaper by Sony Ericsson.
-- **Reverse Engineering & Modern Port:** Emerson Teles (`Emertels`) & Antigravity (2026).
-- **Licensing:** MIT License with Fair Use disclaimer. See [`LICENSE`](LICENSE) for complete details.
+- **Conceito Original:** Baseado no AmbientTime Wallpaper da Sony Ericsson.
+- **Engenharia Reversa & Modernização:** Emerson Teles (`Emertels`) & Antigravity (2026).
+- **Uso:** Preservação histórica de software, restauração de legado e compatibilidade moderna sob fair-use educacional.
 
 ---
 
-### 🛠️ Projects & Contributions
+### 🛠️ Projetos & Contribuições
 
-- [AI-Chat-Vault](https://github.com/Emertels/AI-Chat-Vault) — Portable backup and recovery of local conversations from 20+ AI tools and assistants.
-- [AmbientTime Live Wallpaper](https://github.com/Emertels/AmbientTime) — Lightweight unified Live Wallpaper for Android 14+ and Android TV in 10 languages, based on AmbientTime Wallpaper by Sony Ericsson.
-- [Antigravity — Tradução PT-BR](https://github.com/Emertels/Antigravity-Traducao-PTBR) — Complete Brazilian Portuguese localization for Google Antigravity Desktop.
-- [ASUS Network Monitor](https://github.com/Emertels/ASUS-Network-Monitor) — Real-time network monitor and thermal diagnostics for ASUS routers on Windows and Android.
-- [ICSee Desktop Viewer](https://github.com/Emertels/ICSee-Desktop-Viewer) — Modern portable desktop app for viewing and controlling ICSee and ONVIF cameras on Windows.
-- [Nocturne Dock](https://github.com/Emertels/NocturneDock) — Modern, portable, minimalist dock for Windows with multiple independent docks.
-- [PSBBN-Translator](https://github.com/Emertels/PSBBN-Translator) — Enterprise translation and localization suite for PSBBN Definitive Project (PlayStation 2) in 40 languages.
+- [AI-Chat-Vault](https://github.com/Emertels/AI-Chat-Vault) — Backup portátil e recuperação de conversas locais de 20+ ferramentas e assistentes de IA.
+- [AmbientTime Live Wallpaper](https://github.com/Emertels/AmbientTime) — Live Wallpaper leve e unificado para Android 14+ e Android TV em 10 idiomas, baseado no AmbientTime Wallpaper da Sony Ericsson.
+- [Antigravity — Tradução PT-BR](https://github.com/Emertels/Antigravity-Traducao-PTBR) — Localização completa do Google Antigravity Desktop para Português do Brasil.
+- [ASUS Network Monitor](https://github.com/Emertels/ASUS-Network-Monitor) — Monitor de rede e diagnóstico térmico em tempo real para roteadores ASUS no Windows e Android.
+- [ICSee Desktop Viewer](https://github.com/Emertels/ICSee-Desktop-Viewer) — Aplicativo desktop moderno e portátil para visualização e controle de câmeras ICSee e ONVIF no Windows.
+- [Nocturne Dock](https://github.com/Emertels/NocturneDock) — Dock moderno, portátil e minimalista para Windows com múltiplos docks independentes.
+- [PSBBN-Translator](https://github.com/Emertels/PSBBN-Translator) — Suíte corporativa de tradução e localização para o PSBBN Definitive Project (PlayStation 2) em 40 idiomas.
 
-### 🌐 Connect with me & Official Communities
+### 🌐 Conecte-se comigo & Comunidades Oficiais
 
 <div align="left">
 
@@ -209,6 +209,6 @@ adb -s 192.168.1.227:5555 install -r "_Versões\AmbientTime v1.2.12 - Modificaç
 [![X / Twitter](https://img.shields.io/badge/X_Twitter-@emertels-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/emertels)
 [![YouTube](https://img.shields.io/badge/YouTube-Emerson_Teles-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@emersonteles2379)
 [![Telegram](https://img.shields.io/badge/Telegram-Aplicativos%20Mods-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/apksmodsandroid)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Project-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/emertels)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Apoiar%20Projeto-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/emertels)
 
 </div>
