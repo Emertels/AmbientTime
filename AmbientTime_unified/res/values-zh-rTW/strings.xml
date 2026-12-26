@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">AmbientTime</string>
-    <string name="wallpaper_name">AmbientTime</string>
-    <string name="wallpaper_desc">背景中帶有物件動畫的時鐘</string>
-    <string name="title_clock_group">AmbientTime</string>
-    <string name="title_show_clock">顯示時鐘</string>
-    <string name="desc_show_clock">顯示或隱藏桌布上的時鐘</string>
-</resources>

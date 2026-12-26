@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">AmbientTime</string>
-    <string name="wallpaper_name">AmbientTime</string>
-    <string name="wallpaper_desc">पृष्ठभूमी में ऑब्जेक्ट की एनिमेशन वाली घड़ी</string>
-    <string name="title_clock_group">AmbientTime</string>
-    <string name="title_show_clock">घड़ी दिखाएं</string>
-    <string name="desc_show_clock">वॉलपेपर पर घड़ी को छुपाएं या दिखाएं</string>
-</resources>

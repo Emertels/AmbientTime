@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">AmbientTime</string>
-    <string name="wallpaper_name">AmbientTime</string>
-    <string name="wallpaper_desc">배경에 있는 물체가 움직이는 시계</string>
-    <string name="title_clock_group">AmbientTime</string>
-    <string name="title_show_clock">시계 표시</string>
-    <string name="desc_show_clock">배경화면에서 시계 표시 또는 숨기기</string>
-</resources>

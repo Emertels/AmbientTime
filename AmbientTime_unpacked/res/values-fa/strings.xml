@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">AmbientTime</string>
-    <string name="wallpaper_name">AmbientTime</string>
-    <string name="wallpaper_desc">ساعت با تصاویر متحرک اشیا در زمینه</string>
-    <string name="title_clock_group">AmbientTime</string>
-    <string name="title_show_clock">نمایش ساعت</string>
-    <string name="desc_show_clock">نمایش یا عدم نمایش ساعت روی تصویر زمینه</string>
-</resources>

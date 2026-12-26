@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">AmbientTime</string>
-    <string name="wallpaper_name">AmbientTime</string>
-    <string name="wallpaper_desc">Đồng hồ có hoạt hình của các đối tượng trong nền</string>
-    <string name="title_clock_group">AmbientTime</string>
-    <string name="title_show_clock">Hiển thị đồng hồ</string>
-    <string name="desc_show_clock">Hiển thị hoặc ẩn đồng hồ trên hình nền</string>
-</resources>

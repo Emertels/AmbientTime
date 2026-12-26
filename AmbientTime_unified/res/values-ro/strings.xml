@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">AmbientTime</string>
-    <string name="wallpaper_name">AmbientTime</string>
-    <string name="wallpaper_desc">Ceas cu obiecte animate pe fundal</string>
-    <string name="title_clock_group">AmbientTime</string>
-    <string name="title_show_clock">Afişare ceas</string>
-    <string name="desc_show_clock">Afişaţi sau ascundeţi ceasul pe tapetul de fundal</string>
-</resources>

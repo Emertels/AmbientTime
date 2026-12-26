@@ -1,3 +1,9 @@
+# Local unpacked source trees & built APKs (distributed via GitHub Releases)
+_Versões/
+AmbientTime_unpacked/
+AmbientTime_tv_unpacked/
+AmbientTime_unified/
+
 # Build & Assembly Artifacts
 **/build/
 build/
