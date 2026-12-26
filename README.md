@@ -1,7 +1,7 @@
 # 🕰️ AmbientTime Live Wallpaper — Edição Unificada para Android & Android TV
 
 <p align="center">
-  <img src="AmbientTime_unified/res/drawable-xhdpi-v4/tv_banner.png" alt="AmbientTime Banner" width="600"/>
+  <img src="assets/banner.png" alt="AmbientTime Banner" width="600"/>
 </p>
 
 <p align="center">
@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="README_EN.md"><b>🇺🇸 English Version</b></a> |
-  <a href="README.md"><b>🇧🇷 Versão em Português</b></a>
+  <a href="README.md"><b>🇧🇷 Versão em Português</b></a> |
+  <a href="README_EN.md"><b>🇺🇸 English Version</b></a>
 </p>
 
 <p align="center">

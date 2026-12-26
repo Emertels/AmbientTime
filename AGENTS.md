@@ -3,8 +3,8 @@
 > **Público-Alvo:** Este documento destina-se a Agentes Autônomos de IA (Google Antigravity, Claude Code, Cursor, Copilot) e engenheiros reversos que venham a manter, evoluir ou modificar o repositório do **Sony Ericsson AmbientTime Live Wallpaper**.
 
 <p align="center">
-  <a href="AGENTS_EN.md"><b>🇺🇸 English Version</b></a> |
-  <a href="AGENTS.md"><b>🇧🇷 Versão em Português</b></a>
+  <a href="AGENTS.md"><b>🇧🇷 Versão em Português</b></a> |
+  <a href="AGENTS_EN.md"><b>🇺🇸 English Version</b></a>
 </p>
 
 ---

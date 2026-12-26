@@ -3,8 +3,8 @@
 > **Audience:** This document is designed for AI Coding Agents (such as Google Antigravity, Claude Code, Cursor, Copilot) and reverse-engineering developers who will maintain, extend, or build upon the **Sony Ericsson AmbientTime Live Wallpaper** codebase.
 
 <p align="center">
-  <a href="AGENTS_EN.md"><b>🇺🇸 English Version</b></a> |
-  <a href="AGENTS.md"><b>🇧🇷 Versão em Português</b></a>
+  <a href="AGENTS.md"><b>🇧🇷 Versão em Português</b></a> |
+  <a href="AGENTS_EN.md"><b>🇺🇸 English Version</b></a>
 </p>
 
 ---
