@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AmbientTime</string>
+    <string name="wallpaper_name">AmbientTime</string>
+    <string name="wallpaper_desc">Ora me animacionin e objekteve në sfond</string>
+    <string name="title_clock_group">AmbientTime</string>
+    <string name="title_show_clock">Shfaq orën</string>
+    <string name="desc_show_clock">Shfaq ose fshih orën në foton e sfondit</string>
+</resources>

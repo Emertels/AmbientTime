@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AmbientTime</string>
+    <string name="wallpaper_name">AmbientTime</string>
+    <string name="wallpaper_desc">Clock with animation of objects in the background</string>
+    <string name="title_clock_group">Live Wallpaper</string>
+    <string name="title_show_clock">Show clock</string>
+    <string name="desc_show_clock">Show or hide the clock on the live wallpaper</string>
+    <string name="title_show_clock_both">Exibir relógio em ambas as telas</string>
+    <string name="desc_show_clock_both">Mostra o relógio na tela inicial e na tela de bloqueio do live wallpaper</string>
+    <string name="title_show_clock_lockscreen">Exibir relógio apenas na tela de bloqueio</string>
+    <string name="desc_show_clock_lockscreen">Mostra o relógio somente na tela de bloqueio do live wallpaper</string>
+    <string name="wallpaper_author">Sony Ericsson</string>
+</resources>

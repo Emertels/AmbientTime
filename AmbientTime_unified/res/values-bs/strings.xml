@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AmbientTime</string>
+    <string name="wallpaper_name">AmbientTime</string>
+    <string name="wallpaper_desc">Sat sa animacijom objekata u pozadini</string>
+    <string name="title_clock_group">AmbientTime</string>
+    <string name="title_show_clock">Prikaz sata</string>
+    <string name="desc_show_clock">Prikaz ili sakrivanje sata na pozadini</string>
+</resources>

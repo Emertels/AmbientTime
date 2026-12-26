@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/title_clock_group" android:key="title_clock">
+        <CheckBoxPreference
+            android:key="show_clock"
+            android:title="@string/title_show_clock"
+            android:summary="@string/desc_show_clock"
+            android:defaultValue="true"
+            android:persistent="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

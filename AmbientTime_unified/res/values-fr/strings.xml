@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AmbientTime</string>
+    <string name="wallpaper_name">AmbientTime</string>
+    <string name="wallpaper_author">AmbientTime</string>
+    <string name="wallpaper_desc">Horloge avec objets animés en arrière-plan</string>
+    <string name="title_clock_group">Live Wallpaper</string>
+    <string name="title_show_clock">Afficher l\'horloge</string>
+    <string name="desc_show_clock">Afficher ou masquer l\'horloge sur le Live Wallpaper</string>
+    <string name="title_show_clock_lockscreen">Écran de verrouillage seul</string>
+    <string name="desc_show_clock_lockscreen">Afficher l\'horloge uniquement sur l\'écran de verrouillage</string>
+    <string name="title_show_clock_both">Les deux écrans</string>
+    <string name="desc_show_clock_both">Afficher l\'horloge sur l\'écran d\'accueil et de verrouillage</string>
+    <string name="main_subtitle">Basé sur AmbientTime Wallpaper de Sony Ericsson</string>
+    <string name="btn_set_wallpaper">✨ Définir le Live Wallpaper</string>
+    <string name="btn_clock_settings">⚙️ Paramètres de l\'horloge</string>
+    <string name="toast_wallpaper_fallback">Ouvrez les paramètres d\'affichage pour appliquer le Live Wallpaper.</string>
+</resources>

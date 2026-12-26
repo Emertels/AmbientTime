@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AmbientTime</string>
+    <string name="wallpaper_name">AmbientTime</string>
+    <string name="wallpaper_desc">Jam jeung animasi objek dina latar tukang</string>
+    <string name="title_clock_group">AmbientTime</string>
+    <string name="title_show_clock">Pintonkeun jam</string>
+    <string name="desc_show_clock">Pintonkeun atawa sumputkeun jam dina wallpaper</string>
+</resources>

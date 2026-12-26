@@ -1,0 +1,25 @@
+# Build & Assembly Artifacts
+**/build/
+build/
+*.tmp
+*.temp.apk
+*temp.apk
+
+# Signatures & Temporary Keystores
+*.idsig
+*.keystore
+
+# Python Caches & Virtual Envs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Operating System & IDE Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.bak
