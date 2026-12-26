@@ -143,14 +143,11 @@ Follow these 4 steps to ensure 100% stable performance:
 - **Unified Mobile + Android TV (Release 1.0.0 / 25-12-2026):** One single 325 KB APK automatically detects TV vs Mobile at runtime (`UiModeManager` / `android.software.leanback`).
 - **10 Languages Built-In:** English, Português (Brasil), Português (Portugal), Español, Français, Deutsch, Italiano, 日本語, 简体中文, and Русский — including all launcher buttons, subtitles, toast messages, and settings!
 
-## 📦 Available Release APKs (`_Versões/`)
+## 📦 Download (Releases)
 
-| File | Target Platform | Size | Description |
-| :--- | :---: | :---: | :--- |
-| ⭐ **`AmbientTime v1.0.0.apk`** | **Mobile + Android TV** | **325 KB** | **Unified edition** (`com.ambienttime.livewallpaper`), auto TV/Mobile UI, Leanback banner, D-Pad focus, **10 languages**. |
-| 🛡️ **`AmbientTime v1.2.11 - Estável (03-09-2026_18h20).apk`** | Mobile | 261 KB | Restored classic release for smartphones. |
-| 📱 **`AmbientTime v1.2.12 - Modificação Relógio (03-09-2026_18h20).apk`** | Mobile | 265 KB | Advanced mobile release (*Lockscreen-Only* or *Both Screens* clock modes). |
-| 📺 **`AmbientTime v1.2.12 - Modificação Relógio Android TV (03-09-2026_18h30).apk`** | Android TV / TV Box | 317 KB | **Dedicated TV Box Release** with 16:9 Leanback Card, neutral buttons, and D-Pad focus. |
+The compiled and signed APK is available directly on the [**Releases**](https://github.com/Emertels/AmbientTime/releases) page:
+
+- ⭐ **`AmbientTime v1.0.0.apk`** (`325 KB`) — Unified edition for **Mobile & Android TV / TV Box** (`com.ambienttime.livewallpaper`), with automatic platform detection, 16:9 Leanback banner, D-Pad navigation, and **10 languages**.
 
 ---
 

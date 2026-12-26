@@ -143,14 +143,11 @@ Para garantir que o AmbientTime funcione com 100% de estabilidade nesses disposi
 - **Unificado Celular + Android TV (Release 1.0.0 / 25-12-2026):** Um único APK de 325 KB detecta automaticamente se está em uma TV ou celular (`UiModeManager` / `android.software.leanback`).
 - **10 Idiomas Integrados:** Inglês, Português (Brasil), Português (Portugal), Espanhol, Francês, Alemão, Italiano, Japonês, Chinês Simplificado e Russo — traduzindo botões, subtítulo, avisos e configurações!
 
-## 📦 Arquivos de Versões Disponíveis (`_Versões/`)
+## 📦 Download (Releases)
 
-| Arquivo | Plataforma | Tamanho | Descrição |
-| :--- | :---: | :---: | :--- |
-| ⭐ **`AmbientTime v1.0.0.apk`** | **Celular + Android TV** | **325 KB** | **Edição unificada** (`com.ambienttime.livewallpaper`), detecção automática TV/Celular, banner Leanback, foco D-Pad e **10 idiomas**. |
-| 🛡️ **`AmbientTime v1.2.11 - Estável (03-09-2026_18h20).apk`** | Celular | 261 KB | Versão clássica restaurada, direta e funcional para smartphones. |
-| 📱 **`AmbientTime v1.2.12 - Modificação Relógio (03-09-2026_18h20).apk`** | Celular | 265 KB | Versão avançada com seletor de relógio (*Apenas na Tela de Bloqueio* ou *Em Ambas*). |
-| 📺 **`AmbientTime v1.2.12 - Modificação Relógio Android TV (03-09-2026_18h30).apk`** | Android TV / TV Box | 317 KB | **Edição Exclusiva TV Box** com Card Leanback 16:9, botões neutros e controle remoto D-Pad. |
+O APK compilado e assinado está disponível diretamente na página de [**Releases**](https://github.com/Emertels/AmbientTime/releases):
+
+- ⭐ **`AmbientTime v1.0.0.apk`** (`325 KB`) — Edição unificada para **Celular e Android TV / TV Box** (`com.ambienttime.livewallpaper`), com detecção automática de plataforma, banner Leanback 16:9, navegação D-Pad e **10 idiomas**.
 
 ---
 
