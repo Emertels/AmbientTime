@@ -143,11 +143,6 @@ Para garantir que o AmbientTime funcione com 100% de estabilidade nesses disposi
 - **Unificado Celular + Android TV (Release 1.0.0 / 25-12-2026):** Um único APK de 325 KB detecta automaticamente se está em uma TV ou celular (`UiModeManager` / `android.software.leanback`).
 - **10 Idiomas Integrados:** Inglês, Português (Brasil), Português (Portugal), Espanhol, Francês, Alemão, Italiano, Japonês, Chinês Simplificado e Russo — traduzindo botões, subtítulo, avisos e configurações!
 
-## 📦 Download (Releases)
-
-O APK compilado e assinado está disponível diretamente na página de [**Releases**](https://github.com/Emertels/AmbientTime/releases):
-
-- ⭐ **`AmbientTime v1.0.0.apk`** (`325 KB`) — Edição unificada para **Celular e Android TV / TV Box** (`com.ambienttime.livewallpaper`), com detecção automática de plataforma, banner Leanback 16:9, navegação D-Pad e **10 idiomas**.
 
 ---
 
@@ -190,7 +185,7 @@ adb -s 192.168.1.227:5555 install -r "_Versões\AmbientTime v1.2.12 - Modificaç
 
 - [AI-Chat-Vault](https://github.com/Emertels/AI-Chat-Vault) — Backup portátil e recuperação de conversas locais de 20+ ferramentas e assistentes de IA.
 - [AmbientTime Live Wallpaper](https://github.com/Emertels/AmbientTime) — Live Wallpaper leve e unificado para Android 14+ e Android TV em 10 idiomas, baseado no AmbientTime Wallpaper da Sony Ericsson.
-- [Antigravity — Tradução PT-BR](https://github.com/Emertels/Antigravity-Traducao-PTBR) — Localização completa do Google Antigravity Desktop para Português do Brasil.
+- [Antigravity — Tradução PT-BR](https://github.com/Emertels/Antigravity-Traducao-PTBR) — Localização completa do Antigravity para Português do Brasil.
 - [ASUS Network Monitor](https://github.com/Emertels/ASUS-Network-Monitor) — Monitor de rede e diagnóstico térmico em tempo real para roteadores ASUS no Windows e Android.
 - [ICSee Desktop Viewer](https://github.com/Emertels/ICSee-Desktop-Viewer) — Aplicativo desktop moderno e portátil para visualização e controle de câmeras ICSee e ONVIF no Windows.
 - [Nocturne Dock](https://github.com/Emertels/NocturneDock) — Dock moderno, portátil e minimalista para Windows com múltiplos docks independentes.
